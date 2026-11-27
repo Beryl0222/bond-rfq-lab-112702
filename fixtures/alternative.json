@@ -1,0 +1,156 @@
+{
+  "synthetic": true,
+  "schemaVersion": 1,
+  "entities": {
+    "bond": {
+      "id": "N1",
+      "faceUnit": "100000",
+      "couponBps": 350,
+      "couponDates": [
+        "2026-06-01",
+        "2026-12-01"
+      ],
+      "currency": "CNY"
+    },
+    "clients": [
+      {
+        "id": "C1",
+        "credit": "50000000",
+        "allocationRank": 1
+      },
+      {
+        "id": "C2",
+        "credit": "30000000",
+        "allocationRank": 2
+      }
+    ],
+    "requests": [
+      {
+        "id": "Q1",
+        "client": "C1",
+        "face": "30000000",
+        "minimum": "10000000",
+        "maxCleanPrice": "10120",
+        "partial": true
+      },
+      {
+        "id": "Q2",
+        "client": "C2",
+        "face": "20000000",
+        "minimum": "20000000",
+        "maxCleanPrice": "10100",
+        "partial": false
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "e001",
+      "sequence": 1,
+      "observedAt": "2026-11-27T00:00:01+00:00",
+      "type": "dealer_quote",
+      "payload": {
+        "id": "P1",
+        "dealer": "D1",
+        "face": "40000000",
+        "cleanPrice": "10090",
+        "settleDate": "2026-11-30",
+        "expires": "2026-11-27T03:00:00Z"
+      }
+    },
+    {
+      "id": "e002",
+      "sequence": 2,
+      "observedAt": "2026-11-27T00:00:02+00:00",
+      "type": "dealer_quote",
+      "payload": {
+        "id": "P2",
+        "dealer": "D2",
+        "face": "20000000",
+        "cleanPrice": "10095",
+        "settleDate": "2026-12-01",
+        "expires": "2026-11-27T03:01:00Z"
+      }
+    },
+    {
+      "id": "e003",
+      "sequence": 3,
+      "observedAt": "2026-11-27T00:00:03+00:00",
+      "type": "client_confirm",
+      "payload": {
+        "request": "Q1"
+      }
+    },
+    {
+      "id": "e004",
+      "sequence": 4,
+      "observedAt": "2026-11-27T00:00:04+00:00",
+      "type": "client_confirm",
+      "payload": {
+        "request": "Q2"
+      }
+    },
+    {
+      "id": "e005",
+      "sequence": 5,
+      "observedAt": "2026-11-27T00:00:05+00:00",
+      "type": "dealer_fill",
+      "payload": {
+        "quote": "P1",
+        "trade": "T1",
+        "face": "10000000"
+      }
+    },
+    {
+      "id": "e006",
+      "sequence": 6,
+      "observedAt": "2026-11-27T00:00:06+00:00",
+      "type": "client_cancel",
+      "payload": {
+        "request": "Q1",
+        "face": "10000000"
+      }
+    },
+    {
+      "id": "e007",
+      "sequence": 7,
+      "observedAt": "2026-11-27T00:00:07+00:00",
+      "type": "dealer_fill",
+      "payload": {
+        "quote": "P2",
+        "trade": "T2",
+        "face": "20000000"
+      }
+    },
+    {
+      "id": "e008",
+      "sequence": 8,
+      "observedAt": "2026-11-27T00:00:08+00:00",
+      "type": "delivery",
+      "payload": {
+        "trade": "T1",
+        "face": "20000000"
+      }
+    },
+    {
+      "id": "e009",
+      "sequence": 9,
+      "observedAt": "2026-11-27T00:00:09+00:00",
+      "type": "trade_correction",
+      "payload": {
+        "trade": "T2",
+        "cleanPrice": "10097"
+      }
+    },
+    {
+      "id": "e010",
+      "sequence": 10,
+      "observedAt": "2026-11-27T00:00:10+00:00",
+      "type": "cash_confirm",
+      "payload": {
+        "client": "C2",
+        "amount": "20194000"
+      }
+    }
+  ]
+}
